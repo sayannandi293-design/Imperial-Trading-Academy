@@ -102,3 +102,35 @@
 .refresh-button.is-refreshing .refresh-icon{animation:ie-refresh-rotate .75s linear infinite}
 @keyframes ie-refresh-rotate{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.refresh-button.is-refreshing .refresh-icon{animation:none}.refresh-button.is-refreshing .refresh-icon::after{content:'…'}}
+
+
+/* Imperial Trading Academy visual refresh — scoped presentation-only overrides */
+:root{--bg:#071a20;--gold:#57e0bd;--ink:#f3fbf8;--muted:#b6cbd0}
+body{background:#f3f8f7;color:#17313a}
+.bar{background:#071b22;border-bottom:1px solid #ffffff1c;box-shadow:0 8px 30px #071b2214}
+.logo span{color:#6de6c7}
+nav a{transition:color .2s ease}nav a:hover{color:#7debd0}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 78% 26%,#176b69 0%,transparent 38%),radial-gradient(circle at 13% 80%,#124b56 0%,transparent 45%),linear-gradient(125deg,#071b22 0%,#102f3c 60%,#0c2834 100%);padding-top:112px;padding-bottom:105px}
+.hero:after{content:"";position:absolute;right:-90px;bottom:-180px;width:540px;height:540px;border:1px solid #a1f4dd29;border-radius:50%;box-shadow:0 0 0 65px #a1f4dd0a,0 0 0 130px #a1f4dd07;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.eyebrow,.section-eyebrow{color:#16866f}
+.hero .eyebrow{color:#8ef4d6}
+.hero h1{max-width:880px;letter-spacing:-2.5px}
+.hero h1 em{color:#79edce}
+.hero p{color:#c7dfdf;font-size:17px}
+.cta,.support-button{background:#63e2bd;color:#092b2a;border-radius:999px;box-shadow:0 10px 28px #041d1c30;transition:transform .2s ease,background .2s ease}
+.cta:hover,.support-button:hover{background:#91f3d6;color:#092b2a;transform:translateY(-2px)}
+.stats{border-top:1px solid #ffffff26;padding-top:28px;max-width:620px}
+.courses{background:linear-gradient(180deg,#f3f8f7,#ffffff)}
+.course-card,.admin-panel,.checkout-panel,.account-menu{border-color:#dce9e5;box-shadow:0 12px 32px #0b3c3410}
+.course-card{transition:transform .2s ease,box-shadow .2s ease;border-radius:18px}
+.course-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px #0b3c3420}
+.price{color:#087d69}
+.about{background:linear-gradient(130deg,#e3f5ef,#eff8f5)}
+.about-points span{border-color:#bfe4d8;color:#126b5b}
+.support{background:#f7fbf9}
+.admin-button{background:#116c60}
+.admin-button:hover{background:#0d544c}
+footer{background:#071b22}
+footer a{color:#7debd0}
+@media(max-width:580px){.hero{padding-top:76px;padding-bottom:70px}.hero:after{width:320px;height:320px;right:-160px;bottom:-110px}.hero h1{letter-spacing:-1px}.hero p{font-size:16px}}
