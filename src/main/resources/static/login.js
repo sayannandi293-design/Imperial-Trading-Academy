@@ -8,6 +8,17 @@
   toggle.textContent=show?'Hide':'Show';toggle.setAttribute('aria-label',show?'Hide password':'Show password');
   toggle.setAttribute('aria-pressed',String(show));
  });
+ // Returning customers should go straight to their account without another login.
+ try {
+  const current=await fetch('/api/session',{credentials:'same-origin',cache:'no-store'});
+  if(current.ok){
+   const session=await current.json();
+   if(session.signedIn){
+    location.replace(session.role==='ADMIN'?'/admin.html':'/account.html');
+    return;
+   }
+  }
+ }catch(e){ /* Continue to login when session status cannot be checked. */ }
  const params=new URLSearchParams(location.search);
  if(params.has('error'))status.textContent='Incorrect Gmail / Email or password. Try again.';
  if(params.has('logout'))status.textContent='You have signed out successfully.';
