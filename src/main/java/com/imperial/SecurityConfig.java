@@ -21,7 +21,16 @@ public class SecurityConfig {
    return User.withUsername(a.getEmail()).password(a.getPasswordHash()).roles("STUDENT").build();
   };
  }
- @Bean SecurityFilterChain security(HttpSecurity http) throws Exception {
+ @Bean org.springframework.security.web.authentication.rememberme.PersistentTokenRepository persistentTokens(javax.sql.DataSource dataSource) {
+  org.springframework.jdbc.core.JdbcTemplate jdbc=new org.springframework.jdbc.core.JdbcTemplate(dataSource);
+  jdbc.execute("CREATE TABLE IF NOT EXISTS persistent_logins (username VARCHAR(254) NOT NULL, series VARCHAR(64) PRIMARY KEY, token VARCHAR(64) NOT NULL, last_used TIMESTAMP NOT NULL)");
+  org.springframework.security.web.authentication.rememberme.JdbcTokenRepositoryImpl repo=new org.springframework.security.web.authentication.rememberme.JdbcTokenRepositoryImpl();
+  repo.setDataSource(dataSource);
+  return repo;
+ }
+ @Bean SecurityFilterChain security(HttpSecurity http,UserDetailsService users,
+   org.springframework.security.web.authentication.rememberme.PersistentTokenRepository tokens,
+   @Value("${REMEMBER_ME_KEY:${ADMIN_PASSWORD:}}") String rememberKey) throws Exception {
   return http.csrf(csrf->csrf
     .csrfTokenRepository(new org.springframework.security.web.csrf.CookieCsrfTokenRepository())
     .csrfTokenRequestHandler(new org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler()))
@@ -43,6 +52,14 @@ public class SecurityConfig {
        new org.springframework.security.web.util.matcher.AntPathRequestMatcher("/api/admin/**"))
      .defaultAccessDeniedHandlerFor((request,response,exception)->response.sendError(403),
        new org.springframework.security.web.util.matcher.AntPathRequestMatcher("/api/admin/**")))
+    .rememberMe(rm->rm
+      .rememberMeParameter("remember-me")
+      .rememberMeCookieName("ita-remember-me")
+      .tokenRepository(tokens)
+      .userDetailsService(users)
+      .key(rememberKey)
+      .tokenValiditySeconds(365*24*60*60)
+      .useSecureCookie(true))
     .sessionManagement(sm->sm.sessionFixation(sf->sf.migrateSession())
       .maximumSessions(2).maxSessionsPreventsLogin(false))
     .logout(l->l.logoutSuccessUrl("/"))
